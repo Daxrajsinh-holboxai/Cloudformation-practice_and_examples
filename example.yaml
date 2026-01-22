@@ -55,7 +55,14 @@ Resources:
     Properties:
       InstanceType: !Ref InstanceType
       KeyName: !Ref KeyName
-      ImageId: ami-0fc5d935ebf8bc3bc.    # Amazon Linux 2 AMI (us-east-1)
+      # Supported AMIs (ImageId):
+      # - Amazon Linux 2: ami-0fc5d935ebf8bc3bc (us-east-1)
+      # - Ubuntu 22.04 LTS: ami-0c55b159cbfafe1f0 (us-east-1)
+      # - Amazon Linux 2023: ami-0c02fb55956c7d316 (us-east-1)
+      # - Red Hat Enterprise Linux 9: ami-0fe630eb857a6ec83 (us-east-1)
+      # Note: AMI IDs are region-specific. To find current AMIs:
+      # aws ec2 describe-images --owners amazon --filters "Name=name,Values=amzn2-ami-hvm-*" --query "Images[*].[ImageId,Name]" --region us-east-1
+      ImageId: ami-0fc5d935ebf8bc3bc    # Amazon Linux 2 AMI (us-east-1)
       SubnetId: !Ref AppSubnet
       SecurityGroupIds:
         - !Ref AppSecurityGroup
